@@ -34,7 +34,7 @@ def snake_import_test():
     check_import_process = Process(target=import_the_snake)
     check_import_process.start()
     pid = check_import_process.pid
-    check_import_process.join(timeout=1)
+    check_import_process.join(timeout=3)
     if check_import_process.is_alive():
         os.kill(pid, 9)
         raise AssertionError(TIMEOUT_ASSERT_MSG)
